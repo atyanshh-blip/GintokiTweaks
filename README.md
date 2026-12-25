@@ -4,15 +4,15 @@ A local Windows optimisation suite for Windows 10 and 11 — **198 reversible se
 
 > Independent, clean-room project with its own branding, assets and code. Not affiliated with, or copied from, any other tweak utility or website.
 
-![Gintoki Tweaks dashboard](docs/screenshots/dashboard.png)
+![Gintoki Tweaks dashboard](dashboard.png)
 
 | Restore menu | CleanPC after cleanup |
 |---|---|
-| ![Restore menu](docs/screenshots/restore-menu.png) | ![CleanPC](docs/screenshots/cleanpc.png) |
+| ![Restore menu](restore-menu.png) | ![CleanPC](cleanpc.png) |
 
 | Storage Analyzer + Drive Optimiser | Overclocker |
 |---|---|
-| ![Storage Analyzer](docs/screenshots/storage-analyzer.png) | ![Overclocker](docs/screenshots/overclocker.png) |
+| ![Storage Analyzer](storage-analyzer.png) | ![Overclocker](overclocker.png) |
 
 ---
 
