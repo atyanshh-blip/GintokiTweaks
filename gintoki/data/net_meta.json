@@ -1,0 +1,233 @@
+[
+ {
+  "id": "dns-cloudflare",
+  "name": "Set DNS to Cloudflare (1.1.1.1)",
+  "desc": "Points Windows at Cloudflare's public resolvers, 1.1.1.1 and 1.0.0.1.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-google",
+  "name": "Set DNS to Google (8.8.8.8)",
+  "desc": "Uses Google's public DNS servers 8.8.8.8 and 8.8.4.4 for resolution.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-quad9",
+  "name": "Set DNS to Quad9 (9.9.9.9)",
+  "desc": "Switches DNS to Quad9's privacy-focused, malware-blocking resolvers. Resolver-only change — adapter bindings are untouched.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-flush",
+  "name": "Flush DNS Cache",
+  "desc": "Clears stale DNS entries from the local cache. Safe to run anytime.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-increase-cache-size",
+  "name": "Increase DNS Cache Size",
+  "desc": "Expands the DNS Client cache so Windows can store more resolved domains locally. Registry only.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-negative-cache-zero",
+  "name": "Set Negative DNS Cache TTL to 0",
+  "desc": "Stops Windows caching failed DNS lookups, so failed resolutions are retried straight away. Registry only.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-disable-mdns",
+  "name": "Disable DNS Multicast (mDNS)",
+  "desc": "Stops the DNS Client broadcasting multicast DNS queries on the local network. Registry only.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "dns-enable-doh",
+  "name": "Enable DNS over HTTPS (DoH)",
+  "desc": "Routes DNS queries over encrypted HTTPS. Registers Cloudflare, Google and Quad9 as known DoH resolvers; your existing DNS choice is preserved.",
+  "cat": "dns",
+  "risk": "low"
+ },
+ {
+  "id": "tcp-disable-timestamps",
+  "name": "Disable TCP Timestamps",
+  "desc": "Removes the timestamp option from TCP packets, trimming per-packet overhead.",
+  "cat": "tcp",
+  "risk": "low"
+ },
+ {
+  "id": "tcp-nagle",
+  "name": "Disable Nagle's Algorithm",
+  "desc": "Stops TCP buffering small packets and sends them immediately.",
+  "cat": "tcp",
+  "risk": "medium"
+ },
+ {
+  "id": "tcp-window-size",
+  "name": "Optimize TCP Window Size",
+  "desc": "Sets a fixed TCP receive window with window scaling for game traffic.",
+  "cat": "tcp",
+  "risk": "medium"
+ },
+ {
+  "id": "tcp-fin-wait",
+  "name": "Reduce TCP FIN Wait Time",
+  "desc": "Closes dead connections sooner, freeing resources for new ones.",
+  "cat": "tcp",
+  "risk": "medium"
+ },
+ {
+  "id": "tcp-syn-retransmissions",
+  "name": "Optimize SYN Retransmissions",
+  "desc": "Limits how many times TCP retries a failed connection attempt.",
+  "cat": "tcp",
+  "risk": "medium"
+ },
+ {
+  "id": "tcp-disable-ecn",
+  "name": "Disable TCP ECN",
+  "desc": "Disables Explicit Congestion Notification. Helps on some networks, causes issues on others.",
+  "cat": "tcp",
+  "risk": "high"
+ },
+ {
+  "id": "lat-disable-throttling",
+  "name": "Disable Network Throttling Index",
+  "desc": "Removes the network throttle Windows applies to non-multimedia traffic.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-system-responsiveness",
+  "name": "Set System Responsiveness to 0",
+  "desc": "Tells Windows to give foreground tasks priority rather than reserving capacity for background work.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-disable-interrupt-moderation",
+  "name": "Disable Interrupt Moderation",
+  "desc": "Makes the adapter handle each packet as it arrives instead of batching interrupts.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-disable-flow-control",
+  "name": "Disable Flow Control",
+  "desc": "Prevents the adapter pausing transmission, keeping packets flowing.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-set-ttl-64",
+  "name": "Set Default TTL to 64",
+  "desc": "Sets the default TCP/IP Time To Live to the Linux-style value instead of the Windows default.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-nic-power-plan-max",
+  "name": "Set Network Adapter Power Plan to Maximum Performance",
+  "desc": "Switches to the High Performance power plan and turns off power saving for the wireless adapter.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-qos-game-priority",
+  "name": "Prioritise Game Traffic via QoS Policy",
+  "desc": "Adds a QoS policy that tags outbound UDP traffic as Expedited Forwarding so DSCP-aware routers prioritise it.",
+  "cat": "latency",
+  "risk": "low"
+ },
+ {
+  "id": "lat-disable-packet-coalescing",
+  "name": "Disable Packet Coalescing",
+  "desc": "Stops Windows combining several small packets into one.",
+  "cat": "latency",
+  "risk": "medium"
+ },
+ {
+  "id": "lat-qos-bandwidth",
+  "name": "Optimize QoS Packet Scheduler",
+  "desc": "Removes the share of bandwidth Windows reserves for its own use.",
+  "cat": "latency",
+  "risk": "medium"
+ },
+ {
+  "id": "wifi-max-performance",
+  "name": "Set WiFi to Maximum Performance",
+  "desc": "Stops the WiFi adapter entering power-saving mode.",
+  "cat": "wifi",
+  "risk": "low"
+ },
+ {
+  "id": "wifi-disable-wifi-sense",
+  "name": "Disable WiFi Sense",
+  "desc": "Stops Windows sharing WiFi passwords and auto-connecting to open networks.",
+  "cat": "wifi",
+  "risk": "low"
+ },
+ {
+  "id": "wifi-disable-hotspot",
+  "name": "Disable Hotspot 2.0",
+  "desc": "Removes automatic connection to carrier hotspots.",
+  "cat": "wifi",
+  "risk": "low"
+ },
+ {
+  "id": "wifi-roaming-lowest",
+  "name": "Set WiFi Roaming Aggressiveness to Lowest",
+  "desc": "Stops the adapter constantly scanning for other access points.",
+  "cat": "wifi",
+  "risk": "medium"
+ },
+ {
+  "id": "fw-block-wu-bandwidth",
+  "name": "Throttle Windows Update Bandwidth",
+  "desc": "Caps Windows Update and Delivery Optimization bandwidth and disables peer-to-peer update sharing. Updates still install on reboot.",
+  "cat": "firewall",
+  "risk": "low"
+ },
+ {
+  "id": "fw-block-telemetry-bandwidth",
+  "name": "Block Telemetry Bandwidth Hoggers",
+  "desc": "Adds outbound firewall rules for well-known Microsoft telemetry endpoints. Services keep running locally; revert removes every rule.",
+  "cat": "firewall",
+  "risk": "low"
+ },
+ {
+  "id": "adv-disable-lso-registry",
+  "name": "Disable Large Send Offload (LSO)",
+  "desc": "Stops Windows offloading TCP segmentation to the network card. Some drivers handle LSO poorly. Registry only.",
+  "cat": "advanced",
+  "risk": "high"
+ },
+ {
+  "id": "adv-disable-rss-registry",
+  "name": "Disable Receive Side Scaling (RSS)",
+  "desc": "Puts all incoming network interrupts on a single CPU core. For low-core-count systems. Registry only.",
+  "cat": "advanced",
+  "risk": "high"
+ },
+ {
+  "id": "adv-disable-tcp-autotuning-registry",
+  "name": "Disable TCP Auto-Tuning Level",
+  "desc": "Locks the TCP receive window at a fixed size instead of letting Windows scale it. Limits throughput on long-distance links. Registry only.",
+  "cat": "advanced",
+  "risk": "high"
+ },
+ {
+  "id": "stab-auto-restore-point",
+  "name": "Auto System Restore Point",
+  "desc": "Before the first tweak of each session, the app asks Windows to create a restore point. Always on — toggling it has no effect.",
+  "cat": "stability",
+  "risk": "low"
+ }
+]

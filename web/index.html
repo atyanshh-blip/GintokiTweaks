@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gintoki Tweaks</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="/img/logo-mark-white.png">
+<link rel="preload" as="image" href="/img/logo-mark.png">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/suite.css">
+</head>
+<body>
+<div class="bg-liquid" aria-hidden="true">
+  <i class="lb1"></i><i class="lb2"></i><i class="lb3"></i><i class="lb4"></i><i class="lb5"></i>
+</div>
+
+<div id="app" class="app">
+  <div class="layout" id="layout">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="side-head">
+        <div class="brand">
+          <div class="brand-mark"><img src="/img/logo-mark.png" alt="Gintoki Tweaks" draggable="false"></div>
+          <div class="brand-name"><b>Gintoki</b> <span>Tweaks</span></div>
+        </div>
+      </div>
+
+      <div class="prod-switch" id="prod-switch" role="tablist" aria-label="Suite products"></div>
+
+      <nav class="side-nav" id="side-nav" aria-label="Sections"></nav>
+
+      <div class="side-foot">
+        <div class="rp-mini" id="rp-mini"></div>
+        <button class="side-btn" id="btn-restore" data-act="restore-current" type="button"></button>
+        <div class="side-mode" id="side-mode"></div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <button class="tb-menu" id="tb-menu" data-act="toggle-nav" aria-label="Open navigation" type="button"></button>
+        <nav class="tb-crumb" id="tb-crumb" aria-label="Breadcrumb"></nav>
+        <div class="tb-right">
+          <button class="tb-btn tb-ai" id="tb-ai" data-act="ai-toggle" type="button" title="AI Assistant" aria-label="AI Assistant"></button>
+          <div class="tb-live" id="tb-live" title="Connection to the local Gintoki engine"><i></i><span>Local engine</span></div>
+          <div class="tb-restore-wrap" id="tb-restore-wrap">
+            <button class="tb-btn tb-restore" id="tb-rp" data-act="rp-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Restore and backup menu"></button>
+            <div class="tb-menu-pop" id="rp-menu" role="menu" hidden></div>
+          </div>
+          <button class="tb-mode" id="tb-mode" data-act="mode" type="button"></button>
+        </div>
+      </header>
+      <main class="main" id="main" tabindex="-1"><div id="view" class="view"></div></main>
+      <footer class="app-credit" id="app-credit">Made by <b>Atyansh</b><span class="dot">·</span>All trademarks and rights reserved</footer>
+    </div>
+
+    <aside class="ai" id="ai-panel" aria-label="AI Assistant">
+      <div class="ai-handle" id="ai-handle" data-act="ai-open" title="Expand AI panel" role="button" tabindex="0">
+        <span class="ai-handle-ic" id="ai-handle-ic"></span>
+        <span class="ai-label">AI</span>
+      </div>
+      <div class="ai-wrap">
+        <div class="ai-header">
+          <h3 id="ai-title"></h3>
+          <button class="ai-close" id="ai-close" data-act="ai-close" title="Collapse AI panel" aria-label="Collapse AI panel" type="button"></button>
+        </div>
+        <p class="ai-note">Local assistant — replies use your live specs and applied tweaks. Nothing leaves this PC.</p>
+        <div class="ai-msgs" id="ai-msgs"></div>
+        <div class="ai-input-area">
+          <div class="ai-typing" id="ai-typing" hidden><span></span><span></span><span></span></div>
+          <div class="ai-quick" id="ai-quick"></div>
+          <div class="ai-input-group">
+            <input type="text" id="ai-input" aria-label="Ask the assistant" placeholder="Ask AI..." autocomplete="off" spellcheck="false">
+            <button class="ai-send" id="ai-send" data-act="ai-send" title="Send" aria-label="Send" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ocv" id="ocv" hidden></div>
+  <div class="nav-scrim" id="nav-scrim" data-act="toggle-nav"></div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<div id="splash" role="status" aria-live="polite">
+  <div class="splash-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="splash-box">
+    <div class="splash-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="splashRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#86efac"/>
+            <stop offset=".5" stop-color="#34c46f"/>
+            <stop offset="1" stop-color="#16a36a"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="60" cy="60" r="54" pathLength="100"/>
+        <circle class="ring-arc" cx="60" cy="60" r="54" pathLength="100"/>
+      </svg>
+      <div class="splash-core"><img src="/img/logo-mark-white.png" alt="" draggable="false"></div>
+    </div>
+    <div class="splash-title" id="splash-title">Preparing your plan</div>
+    <div class="splash-sub" id="splash-sub">Setting up your optimization plan and analyzing your system…</div>
+  </div>
+  <div class="splash-foot">GINTOKI TWEAKS</div>
+</div>
+
+<script src="/suite.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

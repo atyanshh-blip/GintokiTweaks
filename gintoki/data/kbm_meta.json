@@ -1,0 +1,432 @@
+[
+ {
+  "id": "m-accel",
+  "name": "Disable Mouse Acceleration",
+  "desc": "Removes Windows mouse acceleration so cursor travel matches your hand movement exactly.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-precision",
+  "name": "Disable Enhanced Pointer Precision",
+  "desc": "Flattens the Windows pointer acceleration curve. Your original curves are saved before the change and restored when you turn this off.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": false
+ },
+ {
+  "id": "m-trails",
+  "name": "Disable Mouse Pointer Trails",
+  "desc": "Removes the mouse trail ghost effect that adds visual latency and can interfere with aiming precision.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-sonar",
+  "name": "Disable Mouse Sonar (Locate Pointer)",
+  "desc": "Disables the Ctrl key mouse locator animation that briefly interrupts input processing.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-clicklock",
+  "name": "Disable Click Lock",
+  "desc": "Prevents the Windows Click Lock feature that can interfere with rapid clicking in fast-paced games.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-raw",
+  "name": "Enable Raw Input for Mouse",
+  "desc": "Configures DirectInput to prefer the Raw Input API, bypassing the Windows cursor acceleration pipeline.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-snap",
+  "name": "Disable Snap To Default Button",
+  "desc": "Prevents Windows from automatically moving the cursor to dialog box buttons, which can disrupt mouse tracking in games.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-suspend",
+  "name": "Disable USB Selective Suspend for Mouse",
+  "desc": "Prevents Windows from suspending USB mouse power to save energy, removing re-initialisation delays after idle periods.",
+  "cat": "mouse",
+  "risk": "medium",
+  "rec": true,
+  "reboot": false,
+  "admin": true
+ },
+ {
+  "id": "m-1000hz",
+  "name": "Set Mouse Sample Rate to 1000Hz",
+  "desc": "Asks the PS/2 and compatible mouse driver for its highest sample rate.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "m-shadow",
+  "name": "Disable Mouse Cursor Shadow",
+  "desc": "Removes real-time cursor shadow rendering, slightly reducing DWM compositing work each frame.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-dblclick",
+  "name": "Optimize Double-Click Speed",
+  "desc": "Lowers the double-click time threshold so rapid double-clicks register as intended in games.",
+  "cat": "mouse",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "m-buffer",
+  "name": "Optimize Mouse Input Buffer Size",
+  "desc": "Reduces the mouse input queue buffer so reports are delivered immediately rather than batched.",
+  "cat": "mouse",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "k-sticky",
+  "name": "Disable Sticky Keys",
+  "desc": "Disables the Sticky Keys accessibility feature that intercepts Shift/Alt/Ctrl presses and can cause in-game interruptions.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "k-filter",
+  "name": "Disable Filter Keys",
+  "desc": "Disables Filter Keys, which adds deliberate input delay to ignore brief or repeated keystrokes. Devastating for rapid key presses.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "k-toggle",
+  "name": "Disable Toggle Keys Sound",
+  "desc": "Removes the NumLock/CapsLock/ScrollLock beep that interrupts focus and runs through the audio pipeline.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "k-repeat-delay",
+  "name": "Minimize Keyboard Repeat Delay",
+  "desc": "Sets the initial key repeat delay to its minimum so held keys start repeating almost immediately.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "k-repeat-rate",
+  "name": "Maximize Keyboard Repeat Rate",
+  "desc": "Sets the key repeat rate to its maximum so sustained presses are reported to the game as fast as Windows allows.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "k-raw",
+  "name": "Enable Raw Input for Keyboard",
+  "desc": "Configures applications to use DirectInput Raw mode, bypassing the Windows accessibility key processing pipeline.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "k-suspend",
+  "name": "Disable USB Selective Suspend for Keyboard",
+  "desc": "Prevents Windows from power-suspending the USB keyboard to save energy, avoiding wake-up delay on the first key press.",
+  "cat": "keyboard",
+  "risk": "medium",
+  "rec": true,
+  "reboot": false,
+  "admin": true
+ },
+ {
+  "id": "k-access",
+  "name": "Disable Accessibility Keyboard Shortcuts",
+  "desc": "Disables the accessibility shortcut triggers (Mouse Keys, SerialKeys) that intercept normal key sequences.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": false
+ },
+ {
+  "id": "k-winkey",
+  "name": "Disable Windows Key During Gaming",
+  "desc": "Disables the Windows key via scancode map to prevent an accidental minimise during competitive matches.",
+  "cat": "keyboard",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "k-buffer",
+  "name": "Reduce Keyboard Input Buffer Size",
+  "desc": "Shrinks the keyboard input queue to limit how many keystrokes can be buffered.",
+  "cat": "keyboard",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "k-numlock",
+  "name": "Disable NumLock on Startup",
+  "desc": "Prevents NumLock from initialising on login, avoiding occasional key remapping surprises in games.",
+  "cat": "keyboard",
+  "risk": "low",
+  "rec": false,
+  "reboot": true,
+  "admin": false
+ },
+ {
+  "id": "k-caps",
+  "name": "Remap Caps Lock to Ctrl",
+  "desc": "Remaps Caps Lock to Left Ctrl via Scancode Map — prevents accidental activation and makes Ctrl easier to reach.",
+  "cat": "keyboard",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "d-gamebar",
+  "name": "Disable Windows Game Bar",
+  "desc": "Removes the Xbox Game Bar overlay hook that adds processing overhead to every game input event cycle.",
+  "cat": "delay",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "d-fso",
+  "name": "Disable Fullscreen Optimizations",
+  "desc": "Prevents DWM from intercepting fullscreen games, removing a known source of added input latency.",
+  "cat": "delay",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "d-tick",
+  "name": "Disable Dynamic Tick (Force 1ms Timer)",
+  "desc": "Holds Windows at a constant system timer resolution instead of scaling it dynamically, for consistent input polling.",
+  "cat": "delay",
+  "risk": "medium",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "d-mmcss",
+  "name": "Disable Network Multimedia Throttling",
+  "desc": "Removes the multimedia network throttle and gives foreground games full scheduler priority under MMCSS.",
+  "cat": "delay",
+  "risk": "medium",
+  "rec": true,
+  "reboot": false,
+  "admin": true
+ },
+ {
+  "id": "d-timer",
+  "name": "Set System Timer to 0.5ms Resolution",
+  "desc": "Requests the finest multimedia timer resolution, tightening every timer-based scheduler decision that affects input.",
+  "cat": "delay",
+  "risk": "medium",
+  "rec": true,
+  "reboot": false,
+  "admin": true
+ },
+ {
+  "id": "d-hags",
+  "name": "Enable Hardware-Accelerated GPU Scheduling",
+  "desc": "Hands GPU memory management to the GPU itself, cutting CPU bottlenecks out of the render-to-display path.",
+  "cat": "delay",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "d-throttle",
+  "name": "Disable Power Throttling",
+  "desc": "Prevents Windows from lowering CPU frequency for background work that competes with input handlers.",
+  "cat": "delay",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true
+ },
+ {
+  "id": "d-hpet",
+  "name": "Disable HPET (High Precision Event Timer)",
+  "desc": "Disables HPET so the system uses the TSC instead. On modern CPUs this reduces timer overhead and DPC latency.",
+  "cat": "delay",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "d-dpc",
+  "name": "Optimize DPC Watchdog Threshold",
+  "desc": "Raises the DPC Watchdog threshold to reduce false-positive DPC timeout events that can interrupt input processing.",
+  "cat": "delay",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "d-msi",
+  "name": "Enable MSI Mode for Input Devices",
+  "desc": "Enables Message Signaled Interrupts for USB/HID devices, removing shared IRQ conflicts that cause DPC latency spikes.",
+  "cat": "delay",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-lpm-tol",
+  "name": "Set USB Latency Tolerance to High Performance",
+  "desc": "Switches the USB hub's link power management latency tolerance to its performance mode, reducing wake-from-idle delays.",
+  "cat": "usb",
+  "risk": "medium",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-power",
+  "name": "Set High Performance Power Plan",
+  "desc": "Switches to the High Performance power plan, which prevents CPU and USB frequency scaling that can spike interrupt latency.",
+  "cat": "usb",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true
+ },
+ {
+  "id": "u-lpm",
+  "name": "Disable USB Link Power Management (LPM)",
+  "desc": "Disables the USB 3.0 U1/U2 link power states that put the device into low-power modes between inputs.",
+  "cat": "usb",
+  "risk": "medium",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-autosuspend",
+  "name": "Disable USB Auto-Suspend for HID",
+  "desc": "Stops the HID USB driver from suspending idle devices, removing the wake-up delay on the next input.",
+  "cat": "usb",
+  "risk": "medium",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-rawbuf",
+  "name": "Optimize Raw Input Buffer Mode",
+  "desc": "Configures the Raw Input API not to buffer HID reports, so each keystroke and mouse movement reaches the app on the next message pump cycle.",
+  "cat": "usb",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false
+ },
+ {
+  "id": "u-idle",
+  "name": "Disable USB Transfer Activity Idle",
+  "desc": "Prevents the USB host controller from entering low-power idle states between data transfers, avoiding wake latency spikes.",
+  "cat": "usb",
+  "risk": "medium",
+  "rec": true,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-hid-start",
+  "name": "Disable HID Device Start Delay",
+  "desc": "Removes the artificial HID device initialisation delay from the Windows HID class driver for immediate device readiness.",
+  "cat": "usb",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-xhci",
+  "name": "Optimize USB xHCI Host Controller",
+  "desc": "Disables USB Selective Suspend at the xHCI (USB 3.x) host controller level to prevent inter-device suspend conflicts.",
+  "cat": "usb",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ },
+ {
+  "id": "u-irq",
+  "name": "Raise USB Hub IRQ Scheduling Priority",
+  "desc": "Gives USB hub interrupt handling a dedicated, elevated-priority thread in the Windows I/O completion pool.",
+  "cat": "usb",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true
+ }
+]

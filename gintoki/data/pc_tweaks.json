@@ -1,0 +1,3798 @@
+[
+ {
+  "id": "perf-visual-effects",
+  "name": "Disable Visual Effects",
+  "desc": "Turn off window animations, shadows and transparency for a snappier UI",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+    "name": "VisualFXSetting",
+    "value": 2,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-transparency",
+  "name": "Disable Transparency Effects",
+  "desc": "Remove taskbar and Start menu transparency to lighten the desktop GPU workload",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "EnableTransparency",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "EnableTransparency",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-animations",
+  "name": "Disable Window Animations",
+  "desc": "Turn off minimize and maximize animations for instant window switching",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Desktop\\WindowMetrics",
+    "name": "MinAnimate",
+    "value": "0",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+    "name": "MinAnimate",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-startup-delay",
+  "name": "Remove Startup Delay",
+  "desc": "Remove the artificial delay Windows adds before launching startup programs",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+    "name": "StartupDelayInMSec",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+    "name": "StartupDelayInMSec",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-prefetch",
+  "name": "Disable Prefetch & Superfetch",
+  "desc": "Disable SysMain caching — on SSD systems prefetching just adds extra disk writes",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnablePrefetcher",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnableSuperfetch",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnablePrefetcher",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnableSuperfetch",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-search-indexing",
+  "name": "Disable Search Indexing",
+  "desc": "Stop the Windows Search indexing service to reduce background disk and CPU activity",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "svc",
+    "name": "WSearch",
+    "start": 4
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "service"
+   }
+  ]
+ },
+ {
+  "id": "perf-ssd-trim",
+  "name": "Enable SSD TRIM Optimization",
+  "desc": "Ensure TRIM is enabled for optimal SSD performance and longevity",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "fsutil",
+    "key": "DisableDeleteNotify",
+    "value": "0",
+    "default": "0"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "fsutil"
+   }
+  ]
+ },
+ {
+  "id": "perf-menu-delay",
+  "name": "Reduce Menu Show Delay",
+  "desc": "Remove the delay before Start and right-click menus appear",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Desktop",
+    "name": "MenuShowDelay",
+    "value": "0",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Desktop",
+    "name": "MenuShowDelay",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-cortana-search",
+  "name": "Disable Cortana in Search",
+  "desc": "Prevent Cortana from consuming resources during Windows Search queries",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "CortanaConsent",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "CortanaConsent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-web-search",
+  "name": "Disable Web Search in Start Menu",
+  "desc": "Stop Bing web results from appearing in Start menu search — faster local results",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+    "name": "DisableSearchBoxSuggestions",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+    "name": "DisableSearchBoxSuggestions",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "perf-ntfs-last-access",
+  "name": "Disable NTFS Last Access Timestamps",
+  "desc": "Reduce disk writes by disabling last-access time updates on files",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "fsutil",
+    "key": "disablelastaccess",
+    "value": "1",
+    "default": "2"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "fsutil"
+   }
+  ]
+ },
+ {
+  "id": "perf-ntfs-8dot3",
+  "name": "Disable 8.3 Short Filenames",
+  "desc": "Disable legacy DOS filename generation for faster NTFS file operations",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "fsutil",
+    "key": "disable8dot3",
+    "value": "1",
+    "default": "2"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "fsutil"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-hibernation",
+  "name": "Disable Hibernation",
+  "desc": "Free disk space by removing the hibernation file Windows keeps on disk",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "hibernation"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-fast-startup",
+  "name": "Disable Fast Startup",
+  "desc": "Prevent partial hibernate on shutdown — fixes driver issues and ensures a clean boot",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+    "name": "HiberbootEnabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+    "name": "HiberbootEnabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-notifications",
+  "name": "Disable Toast Notifications",
+  "desc": "Suppress Windows notification popups that steal focus and consume resources",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+    "name": "DisableNotificationCenter",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+    "name": "ToastEnabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+    "name": "DisableNotificationCenter",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+    "name": "ToastEnabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-lock-screen",
+  "name": "Disable Lock Screen",
+  "desc": "Skip the lock screen and go straight to the password or PIN prompt on wake",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+    "name": "NoLockScreen",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+    "name": "NoLockScreen",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "perf-paging-executive",
+  "name": "Keep Kernel in RAM",
+  "desc": "Keep the Windows kernel and drivers in RAM instead of paging them to disk",
+  "cat": "performance",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "DisablePagingExecutive",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "DisablePagingExecutive",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-delivery-opt",
+  "name": "Disable Delivery Optimization P2P",
+  "desc": "Stop Windows from uploading update data to other PCs, saving bandwidth",
+  "cat": "performance",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+    "name": "DODownloadMode",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+    "name": "DODownloadMode",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-storage-sense",
+  "name": "Disable Storage Sense",
+  "desc": "Prevent automatic background file cleanup that can delete temp files you still need",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+    "name": "01",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+    "name": "01",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "perf-disable-background-blur",
+  "name": "Disable Background Blur (Acrylic)",
+  "desc": "Disable the acrylic blur effect on the sign-in screen and Action Center",
+  "cat": "performance",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "DisableAcrylicBackgroundOnLogon",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "DisableAcrylicBackgroundOnLogon",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "gaming-game-mode",
+  "name": "Enable Game Mode",
+  "desc": "Windows Game Mode prioritizes game processes for CPU and GPU resources",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\GameBar",
+    "name": "AllowAutoGameMode",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\GameBar",
+    "name": "AutoGameModeEnabled",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "AllowAutoGameMode",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "AutoGameModeEnabled",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "gaming-gpu-scheduling",
+  "name": "Hardware-Accelerated GPU Scheduling",
+  "desc": "Let the GPU manage its own memory scheduling directly on supported graphics cards",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+    "name": "HwSchMode",
+    "value": 2,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+    "name": "HwSchMode",
+    "value": "2"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-fullscreen-opt",
+  "name": "Disable Fullscreen Optimizations",
+  "desc": "Stop DWM from intercepting fullscreen games so frames go straight to the display",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "System\\GameConfigStore",
+    "name": "GameDVR_FSEBehaviorMode",
+    "value": 2,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "System\\GameConfigStore",
+    "name": "GameDVR_HonorUserFSEBehaviorMode",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "System\\GameConfigStore",
+    "name": "GameDVR_FSEBehavior",
+    "value": 2,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\System\\GameConfigStore",
+    "name": "GameDVR_FSEBehaviorMode",
+    "value": "2"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\System\\GameConfigStore",
+    "name": "GameDVR_HonorUserFSEBehaviorMode",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-game-bar",
+  "name": "Disable Xbox Game Bar",
+  "desc": "Remove the Game Bar overlay hook that runs on top of your games",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\GameBar",
+    "name": "UseNexusForGameBarEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "System\\GameConfigStore",
+    "name": "GameDVR_Enabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "UseNexusForGameBarEnabled",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\System\\GameConfigStore",
+    "name": "GameDVR_Enabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "gaming-mouse-acceleration",
+  "name": "Disable Mouse Acceleration",
+  "desc": "Enable raw one-to-one mouse input — essential for consistent aim in shooters",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseSpeed",
+    "value": "0",
+    "type": "sz"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseThreshold1",
+    "value": "0",
+    "type": "sz"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseThreshold2",
+    "value": "0",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "MouseSpeed",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "MouseThreshold1",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-game-dvr",
+  "name": "Disable Game DVR & Captures",
+  "desc": "Disable background recording and screenshot capture hooks that add overhead",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+    "name": "AllowGameDVR",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+    "name": "AllowGameDVR",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-pointer-precision",
+  "name": "Linear Mouse Input",
+  "desc": "Turn off the Windows pointer acceleration curve for linear mouse movement",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseSensitivity",
+    "value": "10",
+    "type": "sz"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "SmoothMouseXCurve",
+    "value": "([byte[]]$flat)",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "MouseSensitivity",
+    "value": "10"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "SmoothMouseXCurve",
+    "value": "([byte[]]$flat)"
+   }
+  ]
+ },
+ {
+  "id": "gaming-power-throttling-off",
+  "name": "Disable Power Throttling",
+  "desc": "Prevent Windows from throttling game processes to save power",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+    "name": "PowerThrottlingOff",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+    "name": "PowerThrottlingOff",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-game-mode-notifs",
+  "name": "Disable Game Mode Notifications",
+  "desc": "Suppress popup notifications while in Game Mode to prevent focus interruptions",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\GameBar",
+    "name": "ShowStartupPanel",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\GameBar",
+    "name": "GamePanelStartupTipIndex",
+    "value": 3,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "ShowStartupPanel",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "GamePanelStartupTipIndex",
+    "value": "3"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-focus-assist",
+  "name": "Disable Focus Assist",
+  "desc": "Turn off Focus Assist, which silently queues notifications but still processes them",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\CloudStore\\Store\\DefaultAccount\\Current\\default$windows.data.notifications.quiethourssettings\\windows.data.notifications.quiethourssettings",
+    "name": "Data",
+    "value": "([byte[]](0x02,0x00,0x00,0x00))",
+    "type": "sz"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings",
+    "name": "NOC_GLOBAL_SETTING_ALLOW_TOASTS_ABOVE_LOCK",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CloudStore\\Store\\DefaultAccount\\Current\\default$windows.data.notifications.quiethourssettings\\windows.data.notifications.quiethourssettings",
+    "name": "Data",
+    "value": "([byte[]](0x02,0x00,0x00,0x00))"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings",
+    "name": "NOC_GLOBAL_SETTING_ALLOW_TOASTS_ABOVE_LOCK",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "gaming-process-priority",
+  "name": "Win32 Priority Separation (Gaming)",
+  "desc": "Configure the kernel scheduler to favor foreground applications",
+  "cat": "gaming",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+    "name": "Win32PrioritySeparation",
+    "value": 38,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+    "name": "Win32PrioritySeparation",
+    "value": "38"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-xbox-services",
+  "name": "Disable Xbox Background Services",
+  "desc": "Stop Xbox-related background services that consume CPU and memory",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "svc",
+    "name": "XblAuthManager",
+    "start": 4
+   },
+   {
+    "t": "svc",
+    "name": "XblGameSave",
+    "start": 4
+   },
+   {
+    "t": "svc",
+    "name": "XboxGipSvc",
+    "start": 4
+   },
+   {
+    "t": "svc",
+    "name": "XboxNetApiSvc",
+    "start": 4
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "service"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-keyboard-filter",
+  "name": "Disable Keyboard Filter Keys",
+  "desc": "Turn off Filter Keys to prevent missed rapid key presses in competitive play",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Accessibility\\Keyboard Response",
+    "name": "Flags",
+    "value": "122",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Accessibility\\Keyboard Response",
+    "name": "Flags",
+    "value": "122"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-sticky-keys",
+  "name": "Disable Sticky Keys Prompt",
+  "desc": "Stop the Sticky Keys popup from interrupting gameplay mid-match",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Accessibility\\StickyKeys",
+    "name": "Flags",
+    "value": "506",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
+    "name": "Flags",
+    "value": "506"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-toggle-keys",
+  "name": "Disable Toggle Keys Sound",
+  "desc": "Prevent the beep sound when pressing Num Lock, Caps Lock or Scroll Lock",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Accessibility\\ToggleKeys",
+    "name": "Flags",
+    "value": "58",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Accessibility\\ToggleKeys",
+    "name": "Flags",
+    "value": "58"
+   }
+  ]
+ },
+ {
+  "id": "gaming-high-dpi-aware",
+  "name": "System-Wide High DPI Override",
+  "desc": "Let applications handle their own DPI awareness to avoid scaling blur in games",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers",
+    "name": "%SystemRoot%\\explorer.exe",
+    "value": "~",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers",
+    "name": "%SystemRoot%\\explorer.exe",
+    "value": "~"
+   }
+  ]
+ },
+ {
+  "id": "gaming-optimized-cursor",
+  "name": "Optimize Cursor Shadow & Trail",
+  "desc": "Disable cursor shadow and trails for cleaner visuals and less rendering work",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Desktop",
+    "name": "CursorBlinkRate",
+    "value": "-1",
+    "type": "sz"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Cursors",
+    "name": "CursorShadow",
+    "value": "0",
+    "type": "sz"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseTrails",
+    "value": "0",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Desktop",
+    "name": "CursorBlinkRate",
+    "value": "-1"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Control Panel\\Cursors",
+    "name": "CursorShadow",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "gaming-disable-error-reporting",
+  "name": "Disable Error Reporting",
+  "desc": "Stop Windows Error Reporting from collecting crash dumps in the background",
+  "cat": "gaming",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+    "name": "Disabled",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+    "name": "Disabled",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "gaming-high-perf-gpu-profile",
+  "name": "Force High Performance GPU Globally",
+  "desc": "Always prefer the high-performance GPU for every application on dual-GPU laptops",
+  "cat": "gaming",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\DirectX\\UserGpuPreferences",
+    "name": "DirectXUserGlobalSettings",
+    "value": "GpuPreference=2;",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ]
+ },
+ {
+  "id": "net-nagle",
+  "name": "Disable Nagle's Algorithm",
+  "desc": "Send TCP packets immediately instead of buffering them — built for real-time traffic",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg_enum",
+    "hive": "HKLM",
+    "parent": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces",
+    "prefix": "{",
+    "name": "TcpAckFrequency",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg_enum",
+    "hive": "HKLM",
+    "parent": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces",
+    "prefix": "{",
+    "name": "TCPNoDelay",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg_enum",
+    "hive": "HKLM",
+    "parent": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces",
+    "prefix": "{",
+    "name": "TcpDelAckTicks",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-throttling",
+  "name": "Disable Network Throttling",
+  "desc": "Remove the network throttle Windows applies during multimedia playback",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+    "name": "NetworkThrottlingIndex",
+    "value": 4294967295,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+    "name": "NetworkThrottlingIndex",
+    "value": "0xFFFFFFFF"
+   }
+  ]
+ },
+ {
+  "id": "net-dns-flush",
+  "name": "Flush DNS Cache",
+  "desc": "Clear stale DNS entries so new lookups resolve fresh addresses",
+  "cat": "network",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ],
+  "oneshot": [
+   "ipconfig",
+   "/flushdns"
+  ]
+ },
+ {
+  "id": "net-disable-lmhosts",
+  "name": "Disable LMHOSTS Lookup",
+  "desc": "Disable legacy LMHOSTS name resolution, unnecessary on modern networks",
+  "cat": "network",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters",
+    "name": "EnableLMHOSTS",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters",
+    "name": "EnableLMHOSTS",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-netbios",
+  "name": "Disable NetBIOS over TCP/IP",
+  "desc": "Disable the legacy NetBIOS protocol to reduce attack surface and broadcast traffic",
+  "cat": "network",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg_enum",
+    "hive": "HKLM",
+    "parent": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces",
+    "prefix": "Tcpip_",
+    "name": "NetbiosOptions",
+    "value": 2,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ]
+ },
+ {
+  "id": "net-rss-enable",
+  "name": "Enable Receive-Side Scaling (RSS)",
+  "desc": "Distribute incoming network traffic across multiple CPU cores",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "netsh_global",
+    "space": "tcp",
+    "key": "rss",
+    "value": "enabled",
+    "default": "enabled"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "netsh"
+   }
+  ]
+ },
+ {
+  "id": "net-timestamps-off",
+  "name": "Disable TCP Timestamps",
+  "desc": "Strip the TCP timestamp option from packets to cut per-packet overhead",
+  "cat": "network",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "netsh_global",
+    "space": "tcp",
+    "key": "timestamps",
+    "value": "disabled",
+    "default": "allowed"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "netsh"
+   }
+  ]
+ },
+ {
+  "id": "net-task-offload",
+  "name": "Enable TCP Task Offloading",
+  "desc": "Offload checksum calculation and segmentation to the network card to free the CPU",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "netsh_global",
+    "space": "ip",
+    "key": "taskoffload",
+    "value": "enabled",
+    "default": "enabled"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "netsh"
+   }
+  ]
+ },
+ {
+  "id": "net-dns-priority",
+  "name": "Optimize DNS Priority",
+  "desc": "Tighten DNS query timeouts and enlarge the DNS cache for faster lookups",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+    "name": "MaxCacheTtl",
+    "value": 86400,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+    "name": "MaxNegativeCacheTtl",
+    "value": 5,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+    "name": "MaxCacheTtl",
+    "value": "86400"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+    "name": "MaxNegativeCacheTtl",
+    "value": "5"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-wifi-sense",
+  "name": "Disable Wi-Fi Sense",
+  "desc": "Prevent Windows from sharing Wi-Fi passwords and auto-connecting to suggested hotspots",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+    "name": "AutoConnectAllowedOEM",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+    "name": "AutoConnectAllowedOEM",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-ipv6",
+  "name": "Disable IPv6",
+  "desc": "Disable IPv6 on IPv4-only networks to simplify routing",
+  "cat": "network",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+    "name": "DisabledComponents",
+    "value": 255,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+    "name": "DisabledComponents",
+    "value": "0xFF"
+   }
+  ]
+ },
+ {
+  "id": "net-large-mtu",
+  "name": "Optimize MTU Size",
+  "desc": "Pin the network adapter to the standard optimal MTU for consistency",
+  "cat": "network",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "mtu",
+    "value": 1500
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "netsh, network adapter"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-qos",
+  "name": "Disable QoS Packet Scheduler",
+  "desc": "Remove the bandwidth slice Windows reserves for the QoS Packet Scheduler",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Psched",
+    "name": "NonBestEffortLimit",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched",
+    "name": "NonBestEffortLimit",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-offload-global",
+  "name": "Disable Checksum Offload",
+  "desc": "Disable TCP/UDP checksum offloading — helps on some network adapters",
+  "cat": "network",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "adapter_prop",
+    "patterns": [
+     "*Checksum*"
+    ],
+    "target": "disabled"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "network adapter"
+   }
+  ]
+ },
+ {
+  "id": "net-disable-power-save",
+  "name": "Disable Network Adapter Power Saving",
+  "desc": "Stop Windows powering down network adapters — fixes random disconnects",
+  "cat": "network",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg_adapters",
+    "name": "PnPCapabilities",
+    "value": 24,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e972-e325-11ce-bfc1-08002be10318}\\0001",
+    "name": "PnPCapabilities",
+    "value": "24"
+   }
+  ]
+ },
+ {
+  "id": "debloat-background-apps",
+  "name": "Disable Background Apps",
+  "desc": "Prevent Store apps from running in the background and consuming resources",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+    "name": "GlobalUserDisabled",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "BackgroundAppGlobalToggle",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+    "name": "GlobalUserDisabled",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "BackgroundAppGlobalToggle",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-cortana",
+  "name": "Disable Cortana",
+  "desc": "Disable Cortana system-wide to prevent background resource usage",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+    "name": "AllowCortana",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+    "name": "AllowCortana",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-onedrive",
+  "name": "Disable OneDrive Startup",
+  "desc": "Prevent OneDrive from starting automatically and syncing in the background",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+    "name": "DisableFileSyncNGSC",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+    "name": "DisableFileSyncNGSC",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-tips",
+  "name": "Disable Tips & Suggestions",
+  "desc": "Stop Windows showing tips, tricks and suggestions in the Start menu and Settings",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SoftLandingEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338389Enabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SoftLandingEnabled",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338389Enabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-autoplay",
+  "name": "Disable AutoPlay",
+  "desc": "Prevent automatic execution of content when inserting USB drives or media",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
+    "name": "DisableAutoplay",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
+    "name": "DisableAutoplay",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-widgets",
+  "name": "Disable Widgets (Win 11)",
+  "desc": "Remove the Widgets board from the taskbar — stops background web content loading",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+    "name": "AllowNewsAndInterests",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarDa",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+    "name": "AllowNewsAndInterests",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarDa",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-suggested-apps",
+  "name": "Disable Suggested Apps in Start",
+  "desc": "Stop Windows from installing and suggesting apps in the Start menu",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SystemPaneSuggestionsEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "OemPreInstalledAppsEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338388Enabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SystemPaneSuggestionsEnabled",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "OemPreInstalledAppsEnabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-silent-installs",
+  "name": "Block Silent App Installs",
+  "desc": "Prevent Windows from silently installing sponsored apps and games",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SilentInstalledAppsEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "ContentDeliveryAllowed",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SilentInstalledAppsEnabled",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "ContentDeliveryAllowed",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-start-suggestions",
+  "name": "Disable Start Menu Recommendations",
+  "desc": "Turn off suggestion tiles and recent items in the Start menu",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_IrisRecommendations",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_TrackDocs",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_IrisRecommendations",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_TrackDocs",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-people-bar",
+  "name": "Disable People Bar",
+  "desc": "Remove the People icon from the taskbar",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\People",
+    "name": "PeopleBand",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\People",
+    "name": "PeopleBand",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-meet-now",
+  "name": "Disable Meet Now",
+  "desc": "Remove the Meet Now icon from the taskbar system tray",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+    "name": "HideSCAMeetNow",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+    "name": "HideSCAMeetNow",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-chat-icon",
+  "name": "Disable Chat Icon (Win 11)",
+  "desc": "Remove the Teams Chat icon from the Windows 11 taskbar",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarMn",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarMn",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-news-feed",
+  "name": "Disable News & Interests Feed",
+  "desc": "Remove the taskbar news feed that loads web content and ads",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+    "name": "EnableFeeds",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+    "name": "EnableFeeds",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-copilot",
+  "name": "Disable Windows Copilot (Win 11)",
+  "desc": "Disable the AI Copilot sidebar, which runs browser processes in the background",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+    "name": "TurnOffWindowsCopilot",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "ShowCopilotButton",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+    "name": "TurnOffWindowsCopilot",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "ShowCopilotButton",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-recall",
+  "name": "Disable Windows Recall (Win 11)",
+  "desc": "Disable the AI Recall feature that takes screenshots of your activity",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+    "name": "DisableAIDataAnalysis",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+    "name": "DisableAIDataAnalysis",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-spotlight",
+  "name": "Disable Spotlight & Lock Screen Ads",
+  "desc": "Turn off Windows Spotlight ads and suggestions on the lock screen",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "RotatingLockScreenEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "RotatingLockScreenOverlayEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338387Enabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "RotatingLockScreenEnabled",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "RotatingLockScreenOverlayEnabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-consumer-features",
+  "name": "Disable Consumer Experience",
+  "desc": "Block the Microsoft Consumer Experience that installs sponsored apps and bloatware",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "name": "DisableWindowsConsumerFeatures",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "name": "DisableCloudOptimizedContent",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "name": "DisableWindowsConsumerFeatures",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "name": "DisableCloudOptimizedContent",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-print-spooler",
+  "name": "Disable Print Spooler Service",
+  "desc": "Stop the Print Spooler if you never print — reduces attack surface and saves memory",
+  "cat": "debloat",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "svc",
+    "name": "Spooler",
+    "start": 4
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "service"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-fax",
+  "name": "Disable Fax Service",
+  "desc": "Disable the legacy Fax service that nobody uses anymore",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "svc",
+    "name": "Fax",
+    "start": 4
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "service"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-remote-assistance",
+  "name": "Disable Remote Assistance",
+  "desc": "Turn off Windows Remote Assistance to reduce attack surface",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+    "name": "fAllowToGetHelp",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+    "name": "fAllowToGetHelp",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "debloat-disable-taskbar-search",
+  "name": "Hide Taskbar Search Box",
+  "desc": "Collapse the search box to an icon for a cleaner taskbar",
+  "cat": "debloat",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "SearchboxTaskbarMode",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "SearchboxTaskbarMode",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "priv-telemetry",
+  "name": "Disable Telemetry",
+  "desc": "Set diagnostic data collection to the minimum level Windows allows",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "AllowTelemetry",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+    "name": "AllowTelemetry",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "AllowTelemetry",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+    "name": "AllowTelemetry",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-activity-history",
+  "name": "Disable Activity History",
+  "desc": "Stop Windows from collecting your activity history and sending it to Microsoft",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "EnableActivityFeed",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "PublishUserActivities",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "UploadUserActivities",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "EnableActivityFeed",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "PublishUserActivities",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-advertising-id",
+  "name": "Disable Advertising ID",
+  "desc": "Block the unique advertising identifier that tracks you across apps",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "name": "Enabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "name": "Enabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-location",
+  "name": "Disable Location Tracking",
+  "desc": "Turn off system-wide location services and tracking",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+    "name": "Value",
+    "value": "Deny",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+    "name": "Value",
+    "value": "Deny"
+   }
+  ]
+ },
+ {
+  "id": "priv-feedback",
+  "name": "Disable Feedback Prompts",
+  "desc": "Stop Windows from asking for feedback and sending usage data",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Siuf\\Rules",
+    "name": "NumberOfSIUFInPeriod",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+    "name": "NumberOfSIUFInPeriod",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-diagnostics",
+  "name": "Disable Diagnostic Data Viewer",
+  "desc": "Prevent the DiagTrack service from collecting extended diagnostic information",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "svc",
+    "name": "DiagTrack",
+    "start": 4
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "service"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-camera-access",
+  "name": "Disable Camera Access",
+  "desc": "Block all apps from your camera unless you re-enable them individually",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\webcam",
+    "name": "Value",
+    "value": "Deny",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\webcam",
+    "name": "Value",
+    "value": "Deny"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-microphone-access",
+  "name": "Disable Microphone Access",
+  "desc": "Block all apps from your microphone unless you re-enable them individually",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone",
+    "name": "Value",
+    "value": "Deny",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone",
+    "name": "Value",
+    "value": "Deny"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-app-notifications",
+  "name": "Disable App Notification Access",
+  "desc": "Prevent apps from reading your notification content",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userNotificationListener",
+    "name": "Value",
+    "value": "Deny",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userNotificationListener",
+    "name": "Value",
+    "value": "Deny"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-inking-typing",
+  "name": "Disable Inking & Typing Personalization",
+  "desc": "Stop Windows collecting your typing data to train language models",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitInkCollection",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitTextCollection",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+    "name": "HarvestContacts",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Personalization\\Settings",
+    "name": "AcceptedPrivacyPolicy",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitInkCollection",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitTextCollection",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-speech-recognition",
+  "name": "Disable Online Speech Recognition",
+  "desc": "Stop sending voice data to the Microsoft cloud for processing",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+    "name": "HasAccepted",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+    "name": "HasAccepted",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-tailored-experiences",
+  "name": "Disable Tailored Experiences",
+  "desc": "Prevent diagnostic data being used to personalize ads, tips and recommendations",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+    "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+    "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-app-launch-tracking",
+  "name": "Disable App Launch Tracking",
+  "desc": "Stop Windows tracking which apps you launch for Start menu suggestions",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_TrackProgs",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_TrackProgs",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-clipboard-history",
+  "name": "Disable Clipboard History & Sync",
+  "desc": "Prevent clipboard content from being stored and synced across devices",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Clipboard",
+    "name": "EnableClipboardHistory",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Clipboard",
+    "name": "EnableClipboardHistory",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-settings-sync",
+  "name": "Disable Settings Sync",
+  "desc": "Stop Windows syncing your settings, passwords and themes to your Microsoft account",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync",
+    "name": "SyncPolicy",
+    "value": 5,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Personalization",
+    "name": "Enabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\BrowserSettings",
+    "name": "Enabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Credentials",
+    "name": "Enabled",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync",
+    "name": "SyncPolicy",
+    "value": "5"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Personalization",
+    "name": "Enabled",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-wifi-sharing",
+  "name": "Disable Wi-Fi Password Sharing",
+  "desc": "Prevent Windows from sharing your Wi-Fi passwords with contacts",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\WlanSvc\\UserProfiles",
+    "name": "ShareUserProfiles",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\WlanSvc\\UserProfiles",
+    "name": "ShareUserProfiles",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Microsoft\\WlanSvc\\UserProfiles",
+    "name": "ShareUserProfiles",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-find-my-device",
+  "name": "Disable Find My Device",
+  "desc": "Turn off the Find My Device location-based tracking feature",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\MdmCommon\\SettingValues",
+    "name": "LocationSyncEnabled",
+    "value": 0,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\FindMyDevice",
+    "name": "AllowFindMyDevice",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\MdmCommon\\SettingValues",
+    "name": "LocationSyncEnabled",
+    "value": "0"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\FindMyDevice",
+    "name": "AllowFindMyDevice",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-edge-tracking",
+  "name": "Disable Edge Tracking Prevention",
+  "desc": "Set Microsoft Edge to strict tracking prevention mode",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+    "name": "TrackingPrevention",
+    "value": 3,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+    "name": "TrackingPrevention",
+    "value": "3"
+   }
+  ]
+ },
+ {
+  "id": "priv-disable-connected-user",
+  "name": "Disable Connected User Experiences",
+  "desc": "Block the Connected User Experiences and Telemetry service from phoning home",
+  "cat": "privacy",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "DisableOneSettingsDownloads",
+    "value": 1,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "DoNotShowFeedbackNotifications",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "DisableOneSettingsDownloads",
+    "value": "1"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "DoNotShowFeedbackNotifications",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "power-high-performance",
+  "name": "High Performance Power Plan",
+  "desc": "Switch to the built-in High Performance power plan for maximum CPU clocks",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "power_plan",
+    "plan": "high"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-ultimate-performance",
+  "name": "Ultimate Performance Plan",
+  "desc": "Enable the hidden Ultimate Performance power plan — no frequency scaling",
+  "cat": "power",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "power_plan",
+    "plan": "ultimate"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-cpu-min-100",
+  "name": "CPU Minimum State 100%",
+  "desc": "Hold the CPU's minimum processor state at its ceiling — prevents downclocking under load",
+  "cat": "power",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "893dee8e-2bef-41e0-89c6-b55d0929964c",
+    "ac": 100,
+    "dc": 100,
+    "default_ac": 5,
+    "default_dc": 5
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-cpu-max-100",
+  "name": "CPU Maximum State 100%",
+  "desc": "Make sure no artificial ceiling is placed on the CPU's maximum processor state",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "bc5038f7-23e0-4960-96da-33abaf5935ec",
+    "ac": 100,
+    "dc": 100,
+    "default_ac": 100,
+    "default_dc": 100
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-usb-suspend",
+  "name": "Disable USB Selective Suspend",
+  "desc": "Prevent USB devices from being powered down — fixes peripherals disconnecting",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "2a737441-1930-4402-8d77-b2bebba308a3",
+    "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1,
+    "default_dc": 1
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-sleep",
+  "name": "Disable Sleep Timeout",
+  "desc": "Prevent the PC from going to sleep — useful for gaming sessions and downloads",
+  "cat": "power",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "238c9fa8-0aad-41ed-83f4-97be242c8f20",
+    "setting": "29f6c1db-86da-48c5-9fdb-f2b67b1f44da",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 900,
+    "default_dc": 900
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-link-power",
+  "name": "Disable PCI Express Link State Power Mgmt",
+  "desc": "Prevent PCIe devices like the GPU and NVMe drives from entering low-power states",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "501a4d13-42af-4429-9fd1-a8218c268e20",
+    "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1,
+    "default_dc": 1
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-hard-disk-idle",
+  "name": "Disable Hard Disk Idle Timeout",
+  "desc": "Keep hard drives spinning — prevents spin-up delays after idle",
+  "cat": "power",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "0012ee47-9041-4b5d-9b77-535fba8b1442",
+    "setting": "6738e2c4-e8a5-4a42-b16a-e040e769756e",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1200,
+    "default_dc": 1200
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-core-parking",
+  "name": "Disable CPU Core Parking",
+  "desc": "Keep all CPU cores active at all times — no wake-up delay when load spikes",
+  "cat": "power",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "0cc5b647-c1df-4637-891a-dec35c318583",
+    "ac": 100,
+    "dc": 100,
+    "default_ac": 100,
+    "default_dc": 100
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-boost-mode",
+  "name": "Enable CPU Boost Mode",
+  "desc": "Ensure processor turbo boost is enabled for maximum single-thread speed",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "be337238-0d82-4146-a960-4f3749d470c7",
+    "ac": 2,
+    "dc": 2,
+    "default_ac": 2,
+    "default_dc": 2
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-throttle-states",
+  "name": "Disable Processor Throttle States",
+  "desc": "Prevent Windows from throttling CPU frequency below maximum",
+  "cat": "power",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "bc5038f7-23e0-4960-96da-33abaf5935ec",
+    "ac": 100,
+    "dc": 100,
+    "default_ac": 100,
+    "default_dc": 100
+   },
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "be337238-0d82-4146-a960-4f3749d470c7",
+    "ac": 2,
+    "dc": 2,
+    "default_ac": 2,
+    "default_dc": 2
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-cpu-idle",
+  "name": "Disable Idle Processor Demote",
+  "desc": "Prevent the CPU from dropping into deeper idle states — keeps cores responsive",
+  "cat": "power",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "54533251-82be-4824-96c1-47b60b740d00",
+    "setting": "5d76a2ca-e8c0-402f-a133-2158492d58ad",
+    "ac": 1,
+    "dc": 1,
+    "default_ac": 0,
+    "default_dc": 0
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-wake-timers-off",
+  "name": "Disable Wake Timers",
+  "desc": "Prevent scheduled tasks or updates from waking your PC while it sleeps",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "238c9fa8-0aad-41ed-83f4-97be242c8f20",
+    "setting": "bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1,
+    "default_dc": 1
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-wifi-max-perf",
+  "name": "Wi-Fi Maximum Performance",
+  "desc": "Set the wireless adapter's power-saving mode to maximum performance",
+  "cat": "power",
+  "risk": "low",
+  "rec": true,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "19cbb8fa-5279-450e-9fac-8a3d5fedd0c1",
+    "setting": "12bbebe6-58d6-4636-95bb-3217ef867c1a",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1,
+    "default_dc": 1
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-display-adaptive",
+  "name": "Disable Adaptive Brightness",
+  "desc": "Stop Windows automatically adjusting display brightness from ambient light",
+  "cat": "power",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "7516b95f-f776-4464-8c53-06167f40cc99",
+    "setting": "fbd9aa66-9553-4097-ba44-ed6e9d65eab8",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1,
+    "default_dc": 1
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "power-disable-lid-close-sleep",
+  "name": "Do Nothing on Lid Close",
+  "desc": "Prevent a laptop sleeping when the lid closes — for external monitor setups",
+  "cat": "power",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "powercfg",
+    "sub": "4f971e89-eebd-4455-a8de-9e59040e7347",
+    "setting": "5ca83367-6e45-459f-a27b-476b1d01c936",
+    "ac": 0,
+    "dc": 0,
+    "default_ac": 1,
+    "default_dc": 1
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "power plan"
+   }
+  ]
+ },
+ {
+  "id": "adv-large-system-cache",
+  "name": "Large System Cache",
+  "desc": "Tell Windows to use more RAM for file-system caching on high-memory systems",
+  "cat": "advanced",
+  "risk": "medium",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "LargeSystemCache",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "LargeSystemCache",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "adv-msi-mode",
+  "name": "Enable MSI Mode for GPU",
+  "desc": "Switch the GPU interrupt mode to Message Signaled Interrupts for lower DPC latency",
+  "cat": "advanced",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "msi",
+    "classes": [
+     "Display"
+    ]
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ]
+ },
+ {
+  "id": "adv-disable-spectre-meltdown",
+  "name": "Disable Spectre/Meltdown Mitigations",
+  "desc": "SECURITY RISK: disables CPU vulnerability mitigations. Only for trusted single-user PCs",
+  "cat": "advanced",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettingsOverride",
+    "value": 3,
+    "type": "dword"
+   },
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettingsOverrideMask",
+    "value": 3,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettingsOverride",
+    "value": "3"
+   },
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettingsOverrideMask",
+    "value": "3"
+   }
+  ]
+ },
+ {
+  "id": "adv-tsc-sync",
+  "name": "Disable TSC Synchronization",
+  "desc": "Disable time-stamp-counter sync to trim scheduler overhead — may upset some app timers",
+  "cat": "advanced",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "bcd",
+    "name": "tscsyncpolicy",
+    "value": "Legacy"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "boot config"
+   }
+  ]
+ },
+ {
+  "id": "adv-boot-logo",
+  "name": "Disable Boot Logo & Animation",
+  "desc": "Skip the Windows boot splash screen",
+  "cat": "advanced",
+  "risk": "low",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "bcd",
+    "name": "bootux",
+    "value": "disabled"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "boot config"
+   }
+  ]
+ },
+ {
+  "id": "adv-increase-timer-res",
+  "name": "Apply Timer Resolution Requests Globally",
+  "desc": "Run the system timer at its finest resolution for smoother frame pacing — may increase power draw",
+  "cat": "advanced",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+    "name": "GlobalTimerResolutionRequests",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+    "name": "GlobalTimerResolutionRequests",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "adv-disable-paging-file",
+  "name": "Disable Page File",
+  "desc": "Requires plenty of RAM. Removes the pagefile — apps may crash if memory runs out",
+  "cat": "advanced",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "pagefile"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "other"
+   }
+  ]
+ },
+ {
+  "id": "adv-disable-kernel-mitigations",
+  "name": "Disable Kernel Mitigations (KVA Shadow)",
+  "desc": "SECURITY RISK: disables Kernel Virtual Address Shadow to speed up system calls",
+  "cat": "advanced",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettings",
+    "value": 1,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettings",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "id": "adv-network-adapter-buffer",
+  "name": "Maximize Network Adapter Buffers",
+  "desc": "Max out receive and transmit buffers on the primary network adapter",
+  "cat": "advanced",
+  "risk": "medium",
+  "rec": false,
+  "reboot": false,
+  "admin": true,
+  "actions": [
+   {
+    "t": "adapter_prop",
+    "patterns": [
+     "*Receive Buffers*",
+     "*Transmit Buffers*"
+    ],
+    "target": "max"
+   }
+  ],
+  "writes": [
+   {
+    "type": "other",
+    "desc": "network adapter"
+   }
+  ]
+ },
+ {
+  "id": "adv-disable-last-good-config",
+  "name": "Disable Last Known Good Config",
+  "desc": "Drop the Last Known Good Configuration boot option to shorten boot",
+  "cat": "advanced",
+  "risk": "high",
+  "rec": false,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager",
+    "name": "BackupCount",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager",
+    "name": "BackupCount",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "adv-disable-smb1",
+  "name": "Disable SMBv1 Protocol",
+  "desc": "Disable the insecure SMBv1 protocol — a known exploit vector",
+  "cat": "advanced",
+  "risk": "low",
+  "rec": true,
+  "reboot": true,
+  "admin": true,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+    "name": "SMB1",
+    "value": 0,
+    "type": "dword"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+    "name": "SMB1",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "adv-context-menu-classic",
+  "name": "Restore Classic Context Menu (Win 11)",
+  "desc": "Bring back the full right-click menu without clicking Show more options",
+  "cat": "advanced",
+  "risk": "low",
+  "rec": false,
+  "reboot": false,
+  "admin": false,
+  "actions": [
+   {
+    "t": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+    "name": "",
+    "value": "",
+    "type": "sz"
+   }
+  ],
+  "writes": [
+   {
+    "type": "reg",
+    "path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+    "name": "(Default)",
+    "value": ""
+   }
+  ]
+ }
+]
